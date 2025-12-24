@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spritzbar - Mobile Spritzbar für Events</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Cal+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+  <style>
+    body { font-family: 'Montserrat', sans-serif; margin: 0; padding: 0; background-color: #f8f8f8; color: #333; line-height: 1.6;}
+    header { background-color: rgb(220, 138, 62); color: white; padding: 2rem; text-align: center; }
+    header h1 { font-family: 'Cal Sans', sans-serif; font-size: 3rem; margin: 0;}
+    .large-letter { font-size: 3.5rem; }
+
+    nav { background-color: rgb(230, 148, 72); color: white; padding: 1rem; position: relative; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+    nav ul { list-style: none; padding: 0; margin: 0; display: flex; justify-content: center; }
+    nav li { margin: 0 2rem; }
+    nav a { color: white; text-decoration: none; font-weight: 700; font-family: 'Montserrat', sans-serif; transition: color 0.3s;}
+    nav a:hover { color: #ffd700; }
+    .hamburger { display: none; flex-direction: column; cursor: pointer; position: absolute; right: 1rem; top: 1rem; }
+    .hamburger span { width: 25px; height: 3px; background-color: #333; margin: 3px 0; transition: 0.3s; }
+
+    /* Standard Sections (zentriert) */
+    section { padding: 3rem 2rem; max-width: 1200px; margin: auto; }
+
+    /* HERO volle Breite */
+    section.hero {
+      max-width: none;
+      margin: 0;
+      width: 100%;
+      padding: 0; /* wichtig: padding kommt in .hero-content */
+    }
+
+    /* HERO Aufbau */
+    .hero{
+      position: relative;
+      overflow: hidden;
+      min-height: 60vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+    }
+
+    /* 2 Background Layer fürs weiche Crossfade */
+    .hero-bg{
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background-size: cover;
+      background-position: center 60%; /* Fokus: z.B. 50%–70% */
+      background-repeat: no-repeat;
+      opacity: 0;
+      transition: opacity 1500ms ease;
+      will-change: opacity;
+    }
+    .hero-bg--a{ opacity: 1; }
+
+    /* leichter weiß/transparenter Übergang wie auf jufenalm */
+    .hero::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      z-index:2;
+      background: rgba(255,255,255,0);
+      transition: background 350ms ease;
+      pointer-events:none;
+    }
+    .hero.is-transitioning::after{
+      background: rgba(255,255,255,0.14); /* Stellschraube: 0.08–0.20 */
+    }
+
+    /* Inhalt */
+    .hero-content{
+      position: relative;
+      z-index: 3;
+      padding: 4rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      letter-spacing: 0.1em;
+    }
+
+    .hero h2 { font-family: 'Cal Sans', sans-serif; font-size: 2.5rem; margin-bottom: 1rem; }
+    .hero p { font-size: 1.2rem; max-width: 600px; margin: auto; }
+
+    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-top: 2rem; }
+    .gallery img { width: 100%; height: 250px; object-fit: cover; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+    .map { margin: 3rem 0; text-align: center; }
+    footer { background-color: rgb(220, 138, 62); color: white; text-align: center; padding: 2rem; }
+    footer a { color: #ffd700; text-decoration: none; margin: 0 1rem; }
+
+    @media (max-width: 768px) {
+      nav ul { display: none; flex-direction: column; position: absolute; top: 100%; left: 0; width: 100%; background-color: #2d5016; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+      nav ul.show { display: flex; }
+      nav li { margin: 0; text-align: center; }
+      nav a { display: block; padding: 1.5rem; }
+      .hamburger { display: flex; }
+      .hero h2 { font-size: 2rem;}
+      .hero p { font-size: 1rem; }
+      .hero-content { padding: 3rem 1.5rem; }
+      header h1 { font-size: 2.5rem; }
+      .large-letter { font-size: 3rem; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1><span class="large-letter">S</span>pritz<span class="large-letter">B</span>ar</h1>
+  </header>
+
+  <nav>
+    <div class="hamburger" onclick="toggleMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <ul id="nav-menu">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="Buchungsoptionen.html">Buchungsoptionen</a></li>
+      <li><a href="Buchungen.html">Buchungen</a></li>
+      <li><a href="Impressum.html">Impressum</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg hero-bg--a"></div>
+    <div class="hero-bg hero-bg--b"></div>
+
+    <div class="hero-content">
+      <h2>Spritztour gefällig? - Spritz. Sip. Smile.</h2>
+      <p>Entdecken Sie unsere mobile, stilvolle Spritzbar für unvergessliche Events. Ob privat oder geschäftlich – wir machen Ihren Anlass zu einem Highlight!</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Unser Angebot</h2>
+    <p>Wir bieten alle möglichen Spritzvarianten an:</p>
+    <ul>
+      <li>Aperol Spritz</li>
+      <li>Hugo</li>
+      <li>Campari Spritz</li>
+      <li>White Spritz</li>
+      <li>Rosé Spritz</li>
+      <li>Und viele mehr nach Ihren Wünschen!</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Zielgruppe</h2>
+    <p><strong>Private Kunden:</strong> Hochzeiten, Geburtstage, Garten- und Sommerpartys, Abibälle, Abschlussfeiern, Sektempfang</p>
+    <p><strong>Geschäftliche Kunden:</strong> Firmenfeiern, Sommerfeste, Weihnachtsfeiern, Neueröffnungen</p>
+  </section>
+
+  <section>
+    <h2>Bildergalerie</h2>
+    <div class="gallery">
+      <img src="https://via.placeholder.com/300x250?text=Alpine+Bar+Setup" alt="Bar Setup">
+      <img src="https://via.placeholder.com/300x250?text=Mountain+View+Event" alt="Event">
+      <img src="https://via.placeholder.com/300x250?text=Spritz+Cocktails" alt="Cocktails">
+      <img src="https://via.placeholder.com/300x250?text=Wedding+Party" alt="Wedding">
+      <img src="https://via.placeholder.com/300x250?text=Garden+Party" alt="Garden Party">
+      <img src="https://via.placeholder.com/300x250?text=Corporate+Event" alt="Corporate">
+    </div>
+  </section>
+
+  <section class="map">
+    <h2>Unser Standort</h2>
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2624.999!2d9.75!3d47.9167!2m3!1f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x479b1b5c5c5c5c5c%3A0x479b1b5c5c5c5c5c!2sBad%20Waldsee!5e0!3m2!1sde!2sde!4v1630000000000!5m2!1sde!2sde"
+      width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+  </section>
+
+  <footer>
+    <p>Kontakt: <i class="fas fa-envelope"></i> info@spritzbar.de | <i class="fab fa-instagram"></i> @spritzbar</p>
+    <p>&copy; 2025 Spritzbar</p>
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      const menu = document.getElementById('nav-menu');
+      menu.classList.toggle('show');
+    }
+
+    // --- HERO SLIDESHOW (weiches Crossfade + leichter weißer Übergang) ---
+    const hero = document.querySelector('.hero');
+    const bgA = document.querySelector('.hero-bg--a');
+    const bgB = document.querySelector('.hero-bg--b');
+
+    const slides = [
+      "images/WhatsApp Image 2025-12-24 at 13.13.31.jpeg",
+      "images/WhatsApp Image 2025-12-24 at 13.13.38.jpeg",
+      "images/WhatsApp Image 2025-12-24 at 13.13.38 (1).jpeg",
+      "images/WhatsApp Image 2025-12-24 at 13.13.38 (2).jpeg"
+    ];
+
+    let i = 0;
+    let showingA = true;
+
+    function bgValue(url) {
+      return `linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('${url}')`;
+    }
+
+    // Startbild
+    bgA.style.backgroundImage = bgValue(slides[0]);
+
+    function nextSlide() {
+      const current = showingA ? bgA : bgB;
+      const next = showingA ? bgB : bgA;
+
+      i = (i + 1) % slides.length;
+
+      hero.classList.add('is-transitioning');
+
+      // nächstes Bild vorbereiten (noch unsichtbar)
+      next.style.backgroundImage = bgValue(slides[i]);
+
+      // Crossfade
+      next.style.opacity = "1";
+      current.style.opacity = "0";
+
+      // Cleanup nach Transition
+      setTimeout(() => {
+        hero.classList.remove('is-transitioning');
+        showingA = !showingA;
+      }, 950);
+    }
+
+    // alle 4 Sekunden wechseln
+    setInterval(nextSlide, 4000);
+  </script>
+</body>
+</html>

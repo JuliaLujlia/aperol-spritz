@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buchungsoptionen - Spritzbar</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Cal+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body { font-family: 'Montserrat', sans-serif; margin: 0; padding: 0; background-color: #f8f8f8; color: #333; line-height: 1.6;}
+        header { background-color: rgb(220, 138, 62); color: white; padding: 2rem; text-align: center; }
+        header h1 { font-family: 'Cal Sans', sans-serif; font-size: 3rem; margin: 0;}
+        .large-letter { font-size: 3.5rem; }
+
+        nav { background-color: rgb(230, 148, 72); color: white; padding: 1rem; position: relative; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        nav ul { list-style: none; padding: 0; margin: 0; display: flex; justify-content: center; }
+        nav li { margin: 0 2rem; }
+        nav a { color: white; text-decoration: none; font-weight: 700; font-family: 'Cal Sans', sans-serif; transition: color 0.3s; }
+        nav a:hover { color: #ffd700; }
+        .hamburger { display: none; flex-direction: column; cursor: pointer; position: absolute; right: 1rem; top: 1rem; }
+        .hamburger span { width: 25px; height: 3px; background-color: #333; margin: 3px 0; transition: 0.3s; }
+
+        section { padding: 3rem 2rem; max-width: 1200px; margin: auto; }
+        .option { background-color: #fff; padding: 2rem; margin: 1rem 0; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        footer { background-color: rgb(220, 138, 62); color: white; text-align: center; padding: 2rem; }
+        footer a { color: #ffd700; text-decoration: none; margin: 0 1rem; }
+
+        @media (max-width: 768px) {
+            nav ul { display: none; flex-direction: column; position: absolute; top: 100%; left: 0; width: 100%; background-color: #2d5016; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+            nav ul.show { display: flex; }
+            nav li { margin: 0; text-align: center; }
+            nav a { display: block; padding: 1.5rem; }
+            .hamburger { display: flex; }
+            header h1 { font-size: 2.5rem; }
+            .large-letter { font-size: 3rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1><span class="large-letter">S</span>pritz<span class="large-letter">B</span>ar</h1>
+    </header>
+    <nav>
+        <div class="hamburger" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <ul id="nav-menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="Buchungsoptionen.html">Buchungsoptionen</a></li>
+            <li><a href="Buchungen.html">Buchungen</a></li>
+            <li><a href="Impressum.html">Impressum</a></li>
+        </ul>
+    </nav>
+    <section>
+        <h2>Buchungsoptionen</h2>
+        <div class="option">
+            <h3>Option 1: Vermietung der Bar</h3>
+            <p><strong>Tagesmiete:</strong> 250€</p>
+            <p><strong>Wochenendmiete:</strong> 400€</p>
+            <p><strong>Lieferung und Aufbau:</strong> 100€ pauschal (inkl. 20 km Umkreis), danach 0,80€ pro Kilometer</p>
+        </div>
+        <div class="option">
+            <h3>Option 2: Tagesmiete inkl. Barkeeperservice</h3>
+            <p><strong>5 Stunden:</strong> 650€</p>
+            <p><strong>Jede weitere Stunde:</strong> 80€</p>
+            <p><strong>Extras:</strong> Gläser und Dekoration 80€</p>
+        </div>
+    </section>
+    <footer>
+        <p>&copy; 2025 Spritzbar</p>
+    </footer>
+    <script>
+        function toggleMenu() {
+            const menu = document.getElementById('nav-menu');
+            menu.classList.toggle('show');
+        }
+    </script>
+</body>
+</html>

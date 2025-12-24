@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buchungen - Spritzbar</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Cal+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body { font-family: 'Montserrat', sans-serif; margin: 0; padding: 0; background-color: #f8f8f8; color: #333; line-height: 1.6;}
+        header { background-color: rgb(220, 138, 62); color: white; padding: 2rem; text-align: center; }
+        header h1 { font-family: 'Cal Sans', sans-serif; font-size: 3rem; margin: 0;}
+        .large-letter { font-size: 3.5rem; }
+
+        nav { background-color: rgb(230, 148, 72); color: white; padding: 1rem; position: relative; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        nav ul { list-style: none; padding: 0; margin: 0; display: flex; justify-content: center; }
+        nav li { margin: 0 2rem; }
+        nav a { color: white; text-decoration: none; font-weight: 700; font-family: 'Cal Sans', sans-serif; transition: color 0.3s; }
+        nav a:hover { color: #ffd700; }
+        .hamburger { display: none; flex-direction: column; cursor: pointer; position: absolute; right: 1rem; top: 1rem; }
+        .hamburger span { width: 25px; height: 3px; background-color: #333; margin: 3px 0; transition: 0.3s; }
+
+        section { padding: 3rem 2rem; max-width: 1200px; margin: auto; }
+        form { background-color: #fff; padding: 3rem; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); max-width: 600px; margin: auto; }
+        label { display: block; margin-bottom: 0.5rem; font-weight: 700; }
+        input, select, textarea { width: 100%; padding: 0.75rem; margin-bottom: 1.5rem; border: 1px solid #ddd; border-radius: 5px; font-family: 'Montserrat', sans-serif; }
+        button { background-color: rgb(230, 148, 72); color: white; padding: 1rem; border: none; border-radius: 5px; cursor: pointer; font-weight: 700; transition: background-color 0.3s; }
+        button:hover { background-color: rgb(196, 124, 58); }
+        footer { background-color: rgb(220, 138, 62); color: white; text-align: center; padding: 2rem; }
+        footer a { color: #ffd700; text-decoration: none; margin: 0 1rem; }
+
+        @media (max-width: 768px) {
+            nav ul { display: none; flex-direction: column; position: absolute; top: 100%; left: 0; width: 100%; background-color: #2d5016; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+            nav ul.show { display: flex; }
+            nav li { margin: 0; text-align: center; }
+            nav a { display: block; padding: 1.5rem; }
+            .hamburger { display: flex; }
+            header h1 { font-size: 2.5rem; }
+            .large-letter { font-size: 3rem; }
+            form { padding: 2rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1><span class="large-letter">S</span>pritz<span class="large-letter">B</span>ar</h1>
+    </header>
+    <nav>
+        <div class="hamburger" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <ul id="nav-menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="Buchungsoptionen.html">Buchungsoptionen</a></li>
+            <li><a href="Buchungen.html">Buchungen</a></li>
+            <li><a href="Impressum.html">Impressum</a></li>
+        </ul>
+    </nav>
+    <section>
+        <h2>Buchungsanfrage</h2>
+        <form action="#" method="post">
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" required>
+
+            <label for="email">E-Mail:</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="phone">Telefon:</label>
+            <input type="tel" id="phone" name="phone">
+
+            <label for="option">Buchungsoption:</label>
+            <select id="option" name="option" required>
+                <option value="">Bitte wählen</option>
+                <option value="vermietung">Vermietung der Bar</option>
+                <option value="barkeeper">Tagesmiete inkl. Barkeeperservice</option>
+            </select>
+
+            <label for="date">Datum:</label>
+            <input type="date" id="date" name="date" required>
+
+            <label for="extras">Extras:</label>
+            <input type="checkbox" id="glaeser" name="extras" value="glaeser">
+            <label for="glaeser">Gläser und Dekoration (80€)</label><br>
+
+            <label for="message">Nachricht:</label>
+            <textarea id="message" name="message" rows="4"></textarea>
+
+            <button type="submit">Anfrage senden</button>
+        </form>
+    </section>
+    <footer>
+        <p>&copy; 2025 Spritzbar</p>
+    </footer>
+    <script>
+        function toggleMenu() {
+            const menu = document.getElementById('nav-menu');
+            menu.classList.toggle('show');
+        }
+    </script>
+</body>
+</html>
